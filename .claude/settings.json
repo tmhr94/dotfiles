@@ -9,6 +9,40 @@
       "Bash(git add:*)",
       "Bash(go test:*)",
       "mcp__pencil"
+    ],
+    "deny": [
+      "Bash(npx skills*)",
+      "Bash(npx -y skills*)",
+      "Bash(npx --yes skills*)",
+      "Bash(npx -p skills*)",
+      "Bash(npx --package skills*)",
+      "Bash(npx --package=skills*)",
+      "Bash(npm exec skills*)",
+      "Bash(npm exec -- skills*)",
+      "Bash(npm x skills*)",
+      "Bash(npm x -- skills*)",
+      "Bash(pnpx skills*)",
+      "Bash(pnpm dlx skills*)",
+      "Bash(yarn dlx skills*)",
+      "Bash(bunx skills*)",
+      "Bash(bun x skills*)",
+      "Bash(npx add-skill*)",
+      "Bash(npx -y add-skill*)",
+      "Bash(npx --yes add-skill*)",
+      "Bash(npx -p add-skill*)",
+      "Bash(npx --package add-skill*)",
+      "Bash(npx --package=add-skill*)",
+      "Bash(npm exec add-skill*)",
+      "Bash(npm exec -- add-skill*)",
+      "Bash(npm x add-skill*)",
+      "Bash(npm x -- add-skill*)",
+      "Bash(pnpx add-skill*)",
+      "Bash(pnpm dlx add-skill*)",
+      "Bash(yarn dlx add-skill*)",
+      "Bash(bunx add-skill*)",
+      "Bash(bun x add-skill*)",
+      "Bash(skills *)",
+      "Bash(add-skill *)"
     ]
   },
   "model": "opus",
@@ -19,6 +53,18 @@
           {
             "type": "command",
             "command": "afplay /System/Library/Sounds/Glass.aiff"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "^(startup|resume|clear|compact|fork)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash '~/.claude/hooks/herdr-agent-state.sh' session",
+            "timeout": 10
           }
         ]
       }
@@ -60,6 +106,9 @@
   "effortLevel": "high",
   "modelSettings": {
     "claude-opus-5": {
+      "effortLevel": "high"
+    },
+    "claude-opus-5-5": {
       "effortLevel": "high"
     }
   },

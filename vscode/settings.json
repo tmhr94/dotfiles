@@ -31,6 +31,7 @@
     "search.exclude": {
         "public/assets/*": true,
         "public/assets/**/*": true,
+        "**/vendor/": true,
         "vendor/": true,
         "vendor/bundle/**/*": true,
         "node_modules/": true,
@@ -40,7 +41,9 @@
         "**/.next": true,
         "**/coverage": true,
         "**/.git/**": true,
-        "**/node_modules/**": true
+        "**/node_modules/**": true,
+        "**/tmp/**": true,
+        "tmp/": true
     },
     "files.exclude": {
         "**/.git": true,
@@ -82,6 +85,7 @@
     "files.associations": {
         "*.vue": "vue"
     },
+    "files.maxMemoryForLargeFilesMB": 4096,
     "redhat.telemetry.enabled": false,
     "rdbg.rubyVersionManager": "rbenv",
     "vue.autoInsert.dotValue": true,
@@ -165,6 +169,8 @@
         "**/.pnpm/**": true, // pnpmの仮想ストア
         "**/pnpm-lock.yaml": true, // pnpmのロックファイル
         "**/cdk.out/**": true, // AWS CDKのビルド成果物
+        "**/.cache/**": true,
+        "**/.yarn/**": true,
     },
     "files.refactoring.autoSave": false,
     "files.trimTrailingWhitespaceInRegexAndStrings": false,
@@ -218,5 +224,6 @@
     "editor.unicodeHighlight.nonBasicASCII": false,
     "workbench.browser.openLocalhostLinks": false,
     "git.mergeEditor": true,
-    "diffEditor.codeLens": true
+    "diffEditor.codeLens": true,
+    "chat.viewSessions.orientation": "stacked"
 }
