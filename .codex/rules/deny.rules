@@ -1,0 +1,99 @@
+# Mirrors permissions.deny in .claude/settings.json.
+# Codex matches whole argv tokens (no globs), so version-pinned variants are listed explicitly.
+# Verify with: codex execpolicy check --pretty --rules .codex/rules/deny.rules -- npx skills add foo
+
+PKGS = [
+    "skills",
+    "skills@latest",
+    "add-skill",
+    "add-skill@latest",
+]
+
+PKG_FLAGS = [
+    "--package=skills",
+    "--package=skills@latest",
+    "--package=add-skill",
+    "--package=add-skill@latest",
+]
+
+REASON = "Installing agent skills via the skills / add-skill CLI is forbidden."
+
+# npx skills / npx add-skill
+prefix_rule(
+    pattern = ["npx", PKGS],
+    decision = "forbidden",
+    justification = REASON,
+    match = ["npx skills add foo", "npx add-skill@latest foo"],
+    not_match = ["npx eslint ."],
+)
+
+# npx -y / --yes skills
+prefix_rule(
+    pattern = ["npx", ["-y", "--yes"], PKGS],
+    decision = "forbidden",
+    justification = REASON,
+    match = ["npx -y skills add foo", "npx --yes add-skill foo"],
+)
+
+# npx -p / --package skills
+prefix_rule(
+    pattern = ["npx", ["-p", "--package"], PKGS],
+    decision = "forbidden",
+    justification = REASON,
+    match = ["npx -p skills skills add foo", "npx --package add-skill add-skill foo"],
+)
+
+# npx --package=skills
+prefix_rule(
+    pattern = ["npx", PKG_FLAGS],
+    decision = "forbidden",
+    justification = REASON,
+    match = ["npx --package=skills skills add foo"],
+)
+
+# npm exec / npm x [--] skills
+prefix_rule(
+    pattern = ["npm", ["exec", "x"], PKGS],
+    decision = "forbidden",
+    justification = REASON,
+    match = ["npm exec skills add foo", "npm x add-skill foo"],
+)
+
+prefix_rule(
+    pattern = ["npm", ["exec", "x"], "--", PKGS],
+    decision = "forbidden",
+    justification = REASON,
+    match = ["npm exec -- skills add foo", "npm x -- add-skill foo"],
+)
+
+# pnpx / bunx skills
+prefix_rule(
+    pattern = [["pnpx", "bunx"], PKGS],
+    decision = "forbidden",
+    justification = REASON,
+    match = ["pnpx skills add foo", "bunx add-skill foo"],
+)
+
+# pnpm dlx / yarn dlx skills
+prefix_rule(
+    pattern = [["pnpm", "yarn"], "dlx", PKGS],
+    decision = "forbidden",
+    justification = REASON,
+    match = ["pnpm dlx skills add foo", "yarn dlx add-skill foo"],
+)
+
+# bun x skills
+prefix_rule(
+    pattern = ["bun", "x", PKGS],
+    decision = "forbidden",
+    justification = REASON,
+    match = ["bun x skills add foo"],
+)
+
+# globally installed skills / add-skill binaries
+prefix_rule(
+    pattern = [["skills", "add-skill"]],
+    decision = "forbidden",
+    justification = REASON,
+    match = ["skills add foo", "add-skill foo"],
+)
