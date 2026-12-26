@@ -1,0 +1,26 @@
+{
+  "display_information": {
+    "name": "Home VPN"
+  },
+  "features": {
+    "bot_user": {
+      "display_name": "Home VPN"
+    },
+    "slash_commands": [
+      {
+        "command": "/home-vpn",
+        "description": "自宅MacのVPNを再接続、または接続状態を確認",
+        "usage_hint": "on | status",
+        "should_escape": false
+      }
+    ]
+  },
+  "oauth_config": {
+    "scopes": {
+      "bot": ["commands"]
+    }
+  },
+  "settings": {
+    "socket_mode_enabled": true
+  }
+}
