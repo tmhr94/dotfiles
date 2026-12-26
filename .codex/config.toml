@@ -92,8 +92,6 @@ enabled = true
 [plugins."template-creator@openai-primary-runtime"]
 enabled = true
 
-[hooks.state]
-
 [hooks.state."~/.codex/hooks.json:session_start:0:0"]
 trusted_hash = "sha256:551dbfc4810d3d02c98e76d031213e90a306d32bf81d0912a5c3ff351006719f"
 
